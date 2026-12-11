@@ -1,0 +1,16 @@
+<%- include('partials/header', { titre: 'Créer un compte' }) %>
+<h1>Créer un compte</h1>
+<% if (Object.keys(erreurs).length > 0) { %>
+  <p class="message message-erreur">Le formulaire contient des erreurs, corrigez-les ci-dessous.</p>
+<% } %>
+<form method="post" action="/inscription" novalidate>
+  <%# les mots de passe ne sont jamais renvoyés dans la page (valeur vide) %>
+  <%- include('partials/champ', { id: 'prenom', libelle: 'Prénom', type: 'text', valeur: valeurs.prenom || '', erreur: erreurs.prenom, autocomplete: 'given-name' }) %>
+  <%- include('partials/champ', { id: 'nom', libelle: 'Nom', type: 'text', valeur: valeurs.nom || '', erreur: erreurs.nom, autocomplete: 'family-name' }) %>
+  <%- include('partials/champ', { id: 'email', libelle: 'Email', type: 'email', valeur: valeurs.email || '', erreur: erreurs.email, autocomplete: 'email' }) %>
+  <%- include('partials/champ', { id: 'motDePasse', libelle: 'Mot de passe (10 caractères minimum, dont un chiffre)', type: 'password', valeur: '', erreur: erreurs.motDePasse, autocomplete: 'new-password' }) %>
+  <%- include('partials/champ', { id: 'confirmation', libelle: 'Retapez le mot de passe', type: 'password', valeur: '', erreur: erreurs.confirmation, autocomplete: 'new-password' }) %>
+  <button type="submit" class="bouton">Créer mon compte</button>
+</form>
+<p>Déjà client ? <a href="/connexion">Se connecter</a></p>
+<%- include('partials/footer') %>

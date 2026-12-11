@@ -1,0 +1,8 @@
+<%# un champ de formulaire avec son libellé et son message d'erreur éventuel %>
+<%# paramètres : id, libelle, type, valeur, erreur, autocomplete %>
+<div class="champ">
+  <label for="<%= id %>"><%= libelle %></label>
+  <input id="<%= id %>" name="<%= id %>" type="<%= type %>" value="<%= valeur %>"
+         autocomplete="<%= autocomplete %>" <%= erreur ? 'aria-invalid=true' : '' %>>
+  <% if (erreur) { %><p class="erreur-champ"><%= erreur %></p><% } %>
+</div>
