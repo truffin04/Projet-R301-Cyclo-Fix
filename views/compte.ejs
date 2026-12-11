@@ -1,0 +1,12 @@
+<%- include('partials/header', { titre: 'Mon compte' }) %>
+<h1>Mon espace client</h1>
+<dl class="infos">
+  <dt>Nom</dt>
+  <dd><%= user.first_name %> <%= user.last_name %></dd>
+  <dt>Email</dt>
+  <dd><%= user.email %></dd>
+  <dt>Compte créé le</dt>
+  <dd><%= new Date(user.created_at).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long', year: 'numeric' }) %></dd>
+</dl>
+<p><a href="/compte/mot-de-passe">Changer mon mot de passe</a></p>
+<%- include('partials/footer') %>

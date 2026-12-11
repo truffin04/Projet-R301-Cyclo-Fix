@@ -1,0 +1,11 @@
+<%- include('partials/header', { titre: 'Changer mon mot de passe' }) %>
+<h1>Changer mon mot de passe</h1>
+<% if (succes) { %><p class="message message-info"><%= succes %></p><% } %>
+<form method="post" action="/compte/mot-de-passe" novalidate>
+  <%- include('partials/champ', { id: 'motDePasseActuel', libelle: 'Mot de passe actuel', type: 'password', valeur: '', erreur: erreurs.motDePasseActuel, autocomplete: 'current-password' }) %>
+  <%- include('partials/champ', { id: 'motDePasse', libelle: 'Nouveau mot de passe (10 caractères minimum, dont un chiffre)', type: 'password', valeur: '', erreur: erreurs.motDePasse, autocomplete: 'new-password' }) %>
+  <%- include('partials/champ', { id: 'confirmation', libelle: 'Retapez le nouveau mot de passe', type: 'password', valeur: '', erreur: erreurs.confirmation, autocomplete: 'new-password' }) %>
+  <button type="submit" class="bouton">Changer mon mot de passe</button>
+</form>
+<p><a href="/compte">Retour à mon espace</a></p>
+<%- include('partials/footer') %>
