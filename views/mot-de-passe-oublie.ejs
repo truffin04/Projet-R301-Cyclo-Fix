@@ -1,0 +1,16 @@
+<%- include('partials/header', { titre: 'Mot de passe oublié' }) %>
+<h1>Mot de passe oublié</h1>
+<% if (envoye) { %>
+  <%# même message que le compte existe ou non (q16) %>
+  <p class="message message-info">Si un compte existe avec cet email, un code a été créé. Appelez-nous au 03 84 00 00 00.</p>
+  <p>Quand nous vous aurons lu votre code, <a href="/reinitialisation">saisissez-le ici avec votre nouveau mot de passe</a>.</p>
+<% } else { %>
+  <p>Indiquez votre email. Un code sera créé, que nous vous lirons par téléphone.</p>
+  <% if (erreur) { %><p class="message message-erreur"><%= erreur %></p><% } %>
+  <form method="post" action="/mot-de-passe-oublie" novalidate>
+    <%- include('partials/champ', { id: 'email', libelle: 'Email', type: 'email', valeur: email, erreur: null, autocomplete: 'email' }) %>
+    <button type="submit" class="bouton">Demander un code</button>
+  </form>
+  <p>Vous avez déjà votre code ? <a href="/reinitialisation">Choisir un nouveau mot de passe</a></p>
+<% } %>
+<%- include('partials/footer') %>

@@ -1,0 +1,12 @@
+<%- include('partials/header', { titre: 'Nouveau mot de passe' }) %>
+<h1>Choisir un nouveau mot de passe</h1>
+<% if (erreurCode) { %><p class="message message-erreur"><%= erreurCode %></p><% } %>
+<form method="post" action="/reinitialisation" novalidate>
+  <%- include('partials/champ', { id: 'email', libelle: 'Email', type: 'email', valeur: valeurs.email || '', erreur: erreurs.email, autocomplete: 'email' }) %>
+  <%- include('partials/champ', { id: 'code', libelle: 'Code à 6 chiffres', type: 'text', valeur: valeurs.code || '', erreur: erreurs.code, autocomplete: 'one-time-code' }) %>
+  <%- include('partials/champ', { id: 'motDePasse', libelle: 'Nouveau mot de passe (10 caractères minimum, dont un chiffre)', type: 'password', valeur: '', erreur: erreurs.motDePasse, autocomplete: 'new-password' }) %>
+  <%- include('partials/champ', { id: 'confirmation', libelle: 'Retapez le nouveau mot de passe', type: 'password', valeur: '', erreur: erreurs.confirmation, autocomplete: 'new-password' }) %>
+  <button type="submit" class="bouton">Changer mon mot de passe</button>
+</form>
+<p><a href="/mot-de-passe-oublie">Je n'ai pas encore de code</a></p>
+<%- include('partials/footer') %>
