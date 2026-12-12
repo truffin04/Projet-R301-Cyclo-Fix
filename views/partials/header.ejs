@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <%# viewport : pour que les pages soient lisibles sur téléphone %>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= titre %> · Cyclo'Fix</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="entete">
+    <a class="logo" href="/">Cyclo'Fix</a>
+    <%# menu : change selon que le client est connecté ou non %>
+    <nav class="menu">
+      <% if (estConnecte) { %>
+        <a href="/compte">Mon compte</a>
+        <form method="post" action="/deconnexion">
+          <button type="submit" class="bouton bouton-clair">Se déconnecter</button>
+        </form>
+      <% } else { %>
+        <a href="/connexion">Se connecter</a>
+        <a href="/inscription">Créer un compte</a>
+      <% } %>
+    </nav>
+  </header>
+  <main class="contenu">

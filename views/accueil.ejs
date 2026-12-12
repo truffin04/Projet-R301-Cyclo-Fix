@@ -1,0 +1,13 @@
+<%- include('partials/header', { titre: 'Accueil' }) %>
+<h1>Bienvenue chez Cyclo'Fix</h1>
+<p>Atelier de réparation de vélos, rue de la Savoureuse à Belfort.</p>
+<p>Créez votre espace client pour retrouver vos informations en ligne.</p>
+<% if (!estConnecte) { %>
+  <p>
+    <a class="bouton" href="/inscription">Créer un compte</a>
+    <a class="bouton bouton-clair" href="/connexion">Se connecter</a>
+  </p>
+<% } else { %>
+  <p><a class="bouton" href="/compte">Accéder à mon espace</a></p>
+<% } %>
+<%- include('partials/footer') %>
